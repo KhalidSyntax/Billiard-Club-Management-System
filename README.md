@@ -1,62 +1,153 @@
 # 🎱 Billiard Club Management System
 
-A desktop application built using **C# and Windows Forms**, designed to manage billiard tables efficiently using **Object-Oriented Programming (OOP)** principles.
+A desktop application built using **C# and Windows Forms**, designed to manage billiard tables efficiently using modern **Object-Oriented Programming (OOP)** principles and reusable component-based architecture.
 
-This project simulates a real billiard club environment, handling table states, timing, pricing, and daily statistics through a clean and organized user interface.
+This project simulates a real billiard club environment, handling table states, timing, pricing, session management, and daily statistics through a clean and organized user interface.
 
 ---
 
-## 🎯 Project Objective
+# 🎯 Project Objective
 
-Developed as a **learning and practice project** using **C# and Windows Forms**, focusing on:
+Developed as a learning and practice project using **C# and WinForms**, focusing on:
 
 * Applying Object-Oriented Programming concepts
+* Building reusable UI components
+* Implementing event-driven communication
 * Managing application state professionally
-* Building structured and maintainable WinForms applications
+* Creating maintainable desktop application architecture
 
 ---
 
-## 🧩 Key Features
+# 🧩 Key Features
 
-* 🎮 **Multiple Table Management (9 Tables)**
-* 🔄 **Professional State Handling**
+* 🎮 Multiple Table Management (9 Tables)
+
+* 🔄 Professional Table State Handling
 
   * Free
   * Running
   * Paused
   * Finished
-* ⏱️ **Real-Time Timer System**
-* 🕒 **Time In Tracking**
-* ⌛ **Duration & Remaining Time Display**
-* 💰 **Fixed Price System (Based on Selected Duration)**
-* 🔐 **Smart Button Locking Based on Table State**
-* 📊 **Daily Club Summary**
+
+* ⏱️ Real-Time Independent Timer System
+
+* 🕒 Time In Tracking
+
+* ⌛ Duration & Remaining Time Display
+
+* 💰 Fixed Price System Based on Selected Duration
+
+* 🔐 Smart Button State Management
+
+* 📊 Daily Club Summary
 
   * Online Tables
   * Selected Tables
   * Total Customers Today
   * Total Income Today
-* 🧼 **Automatic UI Reset After Stop**
+
+* 🧼 Automatic Table Reset
 
   * Clear Player Name
-  * Clear Time Choice
-  * Reset Price & Time
+  * Reset Time Selection
+  * Reset Price & Counters
+
+* 🧱 Reusable Custom UserControls
+
+* ⚡ Event-Driven Architecture
+
+* 🔄 Dynamic Table Generation Using FlowLayoutPanel
 
 ---
 
-## 🧠 OOP Design Overview
+# 🔄 Refactoring Journey
 
-### 🔹 `Table`
+## Version 1
 
-Handles all table-related logic:
+The original version of the project was built using a traditional WinForms approach where all UI controls and application logic were handled directly inside the main form.
+
+While functional, the architecture relied heavily on repeated controls and centralized logic.
+
+---
+
+## Version 2
+
+The project was fully refactored into a scalable and maintainable architecture using:
+
+* Reusable UserControls
+* Event-driven communication
+* Dynamic table generation
+* Better separation of concerns
+* Cleaner code organization
+* Independent table management
+
+This refactoring significantly improved the application's maintainability, scalability, and overall software design quality.
+
+---
+
+# 🧱 Architecture Improvements
+
+## ✅ UserControls
+
+Each billiard table is implemented as an independent reusable `UserControl` responsible for:
+
+* Timer handling
+* Table state management
+* UI updates
+* Start / Pause / Stop behavior
+* Raising custom events
+
+---
+
+## ✅ Event-Driven Design
+
+The application uses custom events for clean communication between controls and the main form.
+
+### Events Used
+
+* `TableStarted`
+* `TableCompleted`
+
+This reduces coupling between components and improves maintainability.
+
+---
+
+## ✅ Dynamic Table Creation
+
+Tables are dynamically generated using a `FlowLayoutPanel`, eliminating repetitive UI code and making the application easier to scale.
+
+---
+
+## ✅ Separation of Concerns
+
+The application separates responsibilities into dedicated classes:
+
+* `Table`
+* `ClubSummary`
+* `BilliardTableControl`
+* `Form1`
+* `TableState`
+
+This results in cleaner and more maintainable architecture.
+
+---
+
+# 🧠 OOP Design Overview
+
+## 🔹 Table
+
+Handles all table-related business logic:
 
 * Player name
-* Remaining & played time
-* Table state
-* Start / Pause / Stop behavior
-* Timer tick updates
+* Remaining time
+* Played time
+* Price management
+* State transitions
+* Timer updates
 
-### 🔹 `TableState` (Enum)
+---
+
+## 🔹 TableState (Enum)
 
 Defines table states clearly:
 
@@ -65,7 +156,9 @@ Defines table states clearly:
 * `Paused`
 * `Finished`
 
-### 🔹 `ClubSummary`
+---
+
+## 🔹 ClubSummary
 
 Manages club-wide statistics:
 
@@ -74,68 +167,112 @@ Manages club-wide statistics:
 * Total customers
 * Total income
 
-### 🔹 `Form1`
+---
 
-Responsible for:
+## 🔹 BilliardTableControl
 
-* UI initialization
-* Event handling
-* Connecting UI with business logic
-* Updating UI safely and efficiently
+A reusable custom UserControl responsible for:
+
+* Managing a single table
+* Handling independent timers
+* Updating UI dynamically
+* Managing table interactions
+* Raising events to the main form
 
 ---
 
-## 🖥️ User Interface
+## 🔹 Form1
+
+Responsible only for:
+
+* Creating table controls dynamically
+* Listening to control events
+* Updating summary statistics
+* Managing overall application layout
+
+---
+
+# 🖥️ User Interface
 
 * Clean WinForms layout
-* Color-coded table states:
+
+* Dynamic reusable table controls
+
+* Color-coded table states
 
   * 🟢 Running
   * 🟡 Paused
   * 🟠 Finished
   * 🟢 Free
-* Time displayed in a professional format:
 
-  * `00:05` instead of `0:5`
-* Pause button dynamically switches between **Pause / Resume**
+* Responsive table layout using `FlowLayoutPanel`
+
+* Professional time formatting
+
+* Dynamic button behavior
+
+* Automatic UI updates
 
 ---
 
-## 🎬 Demo Video
+# 🎬 Demo Video
 
-📺 **Short YouTube Demo Video**
-Showcasing the application UI, table states, and live timer behavior:
+📺 Short YouTube Demo Video:
 
-```
 https://youtu.be/IUf2ymKEUxw
-```
 
 ---
 
-## 🛠️ Technologies Used
+# 🛠️ Technologies Used
 
 * C#
 * Windows Forms (WinForms)
-* Object-Oriented Programming (OOP)
 * .NET Framework
+* Object-Oriented Programming (OOP)
+* Event-Driven Programming
+* Custom UserControls
 
 ---
 
-## 👨‍💻 Developer
+# 🚀 Future Improvements
 
-**KhalidSyntax**
+Potential future upgrades:
+
+* Database integration
+* Session history logging
+* Statistics dashboard
+* Dark mode UI
+* Authentication system
+* Sound effects
+* Export reports
+* Advanced pricing system
+
+---
+
+# 👨‍💻 Developer
+
+## KhalidSyntax
+
 C# Developer | OOP & Desktop Applications
 
-🔗 **LinkedIn**
-[https://www.linkedin.com/in/khalidamri/](https://www.linkedin.com/in/khalidamri/)
+### 🔗 LinkedIn
 
-💻 **GitHub**
-[https://github.com/KhalidSyntax](https://github.com/KhalidSyntax)
+https://www.linkedin.com/in/khalidamri/
 
----
+### 💻 GitHub
 
-## ⭐ Notes
-
-This project was built for **practice, learning, and portfolio purposes**, with a strong focus on clean architecture, state management, and real-world desktop application logic.
+https://github.com/KhalidSyntax
 
 ---
+
+# ⭐ Notes
+
+This project was built for learning, practice, and portfolio purposes with strong focus on:
+
+* Clean architecture
+* Reusability
+* Event-driven design
+* State management
+* Maintainable WinForms development
+
+The project demonstrates the evolution from a traditional WinForms implementation into a reusable component-based desktop application architecture.
