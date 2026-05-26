@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 
 namespace BilliardClub
 {
@@ -70,6 +69,12 @@ namespace BilliardClub
 
             RemainingSeconds--;
             PlayedSeconds++;
+
+            if (RemainingSeconds <= 0)
+            {
+                RemainingSeconds = 0;
+                State = TableState.Finished;
+            }
         }
 
         public void Reset()
